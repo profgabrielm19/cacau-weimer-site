@@ -1,0 +1,244 @@
+:root {
+    --ivory: #e7ece1;
+    --olive: #51663e;
+    --deep-olive: #383f28;
+    --charcoal: #171a15;
+    --line: rgba(23, 26, 21, 0.16);
+    --paper: #f6f7f1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--charcoal);
+    background: var(--ivory);
+}
+
+a {
+    color: var(--deep-olive);
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+.admin-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+    padding: 1.5rem;
+    background: var(--deep-olive);
+    color: var(--ivory);
+}
+
+.admin-sidebar a,
+.admin-sidebar button {
+    color: inherit;
+}
+
+.admin-brand {
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+}
+
+.admin-sidebar nav {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.admin-sidebar nav a,
+.admin-sidebar button {
+    border: 0;
+    background: transparent;
+    text-align: left;
+    text-decoration: none;
+    padding: 0.45rem 0;
+    cursor: pointer;
+}
+
+.admin-sidebar [aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+}
+
+.admin-main {
+    margin-left: 260px;
+    padding: clamp(1rem, 4vw, 3rem);
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+h1 {
+    margin-top: 0;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 500;
+}
+
+.button,
+.admin-form button,
+.auth-card button,
+.actions button {
+    display: inline-block;
+    border: 1px solid var(--deep-olive);
+    background: var(--deep-olive);
+    color: var(--ivory);
+    padding: 0.65rem 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper);
+}
+
+th,
+td {
+    padding: 0.8rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.actions form {
+    margin: 0;
+}
+
+.admin-form,
+.auth-card {
+    display: grid;
+    gap: 1rem;
+    max-width: 780px;
+}
+
+.admin-form label,
+.auth-card label {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.admin-form input,
+.admin-form textarea,
+.auth-card input {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: #fff;
+    padding: 0.72rem;
+}
+
+.admin-form textarea {
+    min-height: 220px;
+    resize: vertical;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+}
+
+.check input {
+    width: auto;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.flash {
+    padding: 0.8rem 1rem;
+    background: #fff;
+    border-left: 4px solid var(--olive);
+}
+
+.flash.error {
+    border-color: #9b2f23;
+}
+
+.flash.success {
+    border-color: var(--olive);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(120px, 1fr));
+    gap: 1rem;
+}
+
+.stats article {
+    background: var(--paper);
+    padding: 1.2rem;
+}
+
+.stats strong {
+    display: block;
+    font-size: 2.4rem;
+}
+
+.admin-thumb {
+    width: min(260px, 100%);
+    height: auto;
+}
+
+.gallery-admin {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1rem;
+}
+
+.gallery-admin img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.auth-body {
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+}
+
+.auth-card {
+    width: min(420px, 100%);
+    background: var(--paper);
+    padding: 2rem;
+}
+
+@media (max-width: 760px) {
+    .admin-sidebar {
+        position: static;
+        width: auto;
+    }
+
+    .admin-main {
+        margin-left: 0;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+}

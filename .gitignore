@@ -1,0 +1,14 @@
+.env
+README.md
+PLAN.md
+Cacau Weimer.zip
+Orcamento_Desenvolvimento_Website.pdf
+index.html
+style.css
+/Assets/
+storage/logs/*.log
+storage/sessions/*
+!storage/sessions/.gitkeep
+public_html/uploads/*
+!public_html/uploads/.htaccess
+!public_html/uploads/.gitkeep
